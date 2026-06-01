@@ -1,0 +1,18 @@
+# Backend secrets
+quizcraft-backend/src/main/resources/application.properties
+
+# Frontend deps
+quizcraft-frontend/node_modules/
+quizcraft-frontend/dist/
+
+# Backend build
+quizcraft-backend/target/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

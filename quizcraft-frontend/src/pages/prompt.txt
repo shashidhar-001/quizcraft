@@ -1,0 +1,27 @@
+1.i am unable to load profile  everytime some are coming some profiles not
+
+2.participant in public room is unable to submit the quiz 
+
+3.there is no deselect feature of option
+
+4.even the host making room public and no password its asking for pwd and the others are also not seeing that quizzes  in their homes 
+
+5.quiz is starting before the host start it 
+
+6.whenever the participant click join  the quiz is starting but host have to start it right
+
+7.when the user attempts a quiz and the quiz is auto submitted when time is up all answers are shown not answered even though i answered them
+
+8.consider i logging by google for first it is going to home after login correctly but when i login second time it is logging in but still showing the login page
+
+9.sometimes i am able to see profiles which are logged in by google but not able to see those with normal login
+
+
+
+i am getting 401 status code for most of the errors even i am logged in like this 
+:8080/api/room/join:1  Failed to load resource: the server responded with a status of 401 ()Understand this error
+:8080/api/room/join:1  Failed to load resource: the server responded with a status of 401 ()Understand this error
+:8080/api/attempt/submit:1  Failed to load resource: the server responded with a status of 401 ()
+
+fix these errors 
+

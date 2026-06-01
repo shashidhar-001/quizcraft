@@ -1,0 +1,18 @@
+# Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.xml.bak
+
+# Secrets — never push these
+src/main/resources/application.properties
+
+# OS
+.DS_Store
+Thumbs.db
