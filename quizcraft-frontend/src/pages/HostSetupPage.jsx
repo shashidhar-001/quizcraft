@@ -59,7 +59,7 @@ export default function HostSetupPage() {
         title: form.title, topic: form.topic,
         difficulty: form.difficulty,
         numQuestions: form.numQuestions,
-        timeLimit: form.timeLimit, isPublic: false,
+        timeLimit: form.timeLimit, isPublic: form.isPublic,
       });
       clearInterval(interval);
       setGeneratedQuiz(res.data);
