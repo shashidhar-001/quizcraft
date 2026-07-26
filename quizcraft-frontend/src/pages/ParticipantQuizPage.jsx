@@ -13,6 +13,7 @@ export default function ParticipantQuizPage() {
   const [roomStatus, setRoomStatus] = useState("WAITING");
   const { roomCode } = useParams();
   const navigate = useNavigate();
+  const [showExitModal, setShowExitModal] = useState(false);
 
   const [room, setRoom] = useState(null);
   const [quiz, setQuiz] = useState(null);
@@ -67,18 +68,15 @@ export default function ParticipantQuizPage() {
 
     window.history.pushState(null, "", window.location.href);
 
-    const handlePop = (e) => {
-      const confirm = window.confirm(
-        "Are you sure you want to exit the quiz? ");
-      if (confirm) {
-        navigate("/", { replace: true });
-      } else {
-        window.history.pushState(null, "", window.location.href);
-      }
+    const handlePop = () => {
+      window.history.pushState(null, "", window.location.href);
+      setShowExitModal(true);
     };
 
     window.addEventListener("popstate", handlePop);
-    return () => window.removeEventListener("popstate", handlePop);
+
+    return () =>
+      window.removeEventListener("popstate", handlePop);
   }, [submitted, showLeaderboard]);
 
   //to show that participant is removed from the quiz room
@@ -105,6 +103,17 @@ export default function ParticipantQuizPage() {
       }
     }
   }, [roomEvent]);
+
+  const handleConfirmExit = () => {
+    clearInterval(timerRef.current);
+    setShowExitModal(false);
+    navigate("/", { replace: true });
+  };
+
+  const handleCancelExit = () => {
+    setShowExitModal(false);
+    window.history.pushState(null, "", window.location.href);
+  };
 
   const setAnswer = (qId, val) => {
     if (submitted) return;
@@ -410,6 +419,79 @@ export default function ParticipantQuizPage() {
           </button>
         </div>
       </div>
+      {showExitModal && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.75)",
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 24,
+          }}
+        >
+          <div
+            style={{
+              background: "var(--bg-secondary)",
+              border: "1px solid var(--border)",
+              borderRadius: 20,
+              padding: 32,
+              maxWidth: 380,
+              width: "100%",
+              textAlign: "center",
+            }}
+          >
+            <div style={{ fontSize: 44, marginBottom: 16 }}>⚠️</div>
+
+            <h3
+              style={{
+                fontSize: 20,
+                fontWeight: 700,
+                marginBottom: 8,
+              }}
+            >
+              Leave Quiz?
+            </h3>
+
+            <p
+              style={{
+                fontSize: 14,
+                color: "var(--text-secondary)",
+                marginBottom: 28,
+                lineHeight: 1.6,
+              }}
+            >
+              You are currently in a live quiz room.
+              Leaving now means your answers will not be
+              submitted. Are you sure?
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 10,
+              }}
+            >
+              <button
+                className="btn btn-primary btn-full"
+                onClick={handleCancelExit}
+              >
+                Stay in Quiz
+              </button>
+
+              <button
+                className="btn btn-secondary btn-full"
+                onClick={handleConfirmExit}
+              >
+                Leave Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

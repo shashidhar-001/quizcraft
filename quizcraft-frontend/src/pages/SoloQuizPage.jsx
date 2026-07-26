@@ -15,6 +15,8 @@ export default function SoloQuizPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const [showExitModal, setShowExitModal] = useState(false);
+
   const timerRef = useRef(null);
   const startRef = useRef(null);
 
@@ -37,6 +39,33 @@ export default function SoloQuizPage() {
     }, 1000);
     return () => clearInterval(timerRef.current);
   }, [quiz]);
+
+  useEffect(() => {
+    if (submitted) return;
+
+    window.history.pushState(null, "", window.location.href);
+
+    const handlePop = () => {
+      // Push state again immediately to prevent navigation
+      window.history.pushState(null, "", window.location.href);
+      // Show custom modal instead of browser confirm
+      setShowExitModal(true);
+    };
+
+    window.addEventListener("popstate", handlePop);
+    return () => window.removeEventListener("popstate", handlePop);
+  }, [submitted]);
+
+  const handleConfirmExit = () => {
+    clearInterval(timerRef.current);
+    setShowExitModal(false);
+    navigate("/", { replace: true });
+  };
+
+  const handleCancelExit = () => {
+    setShowExitModal(false);
+    window.history.pushState(null, "", window.location.href);
+  };
 
   const setAnswer = (qId, val) => {
     if (submitted) return;
@@ -198,6 +227,69 @@ export default function SoloQuizPage() {
           </button>
         </div>
       </div>
+      {/* Exit confirmation modal */}
+      {showExitModal && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.75)",
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 24,
+          }}>
+          <div
+            style={{
+              background: "var(--bg-secondary)",
+              border: "1px solid var(--border)",
+              borderRadius: 20,
+              padding: 32,
+              maxWidth: 380,
+              width: "100%",
+              textAlign: "center",
+            }}>
+
+            <div style={{ fontSize: 44, marginBottom: 16 }}>⚠️</div>
+
+            <h3 style={{
+              fontSize: 20,
+              fontWeight: 700,
+              marginBottom: 8,
+            }}>
+              Leave Quiz?
+            </h3>
+
+            <p style={{
+              fontSize: 14,
+              color: "var(--text-secondary)",
+              marginBottom: 28,
+              lineHeight: 1.6,
+            }}>
+              Your progress will be lost and your answers
+              will not be saved. Are you sure you want to leave?
+            </p>
+
+            <div style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
+            }}>
+              <button
+                className="btn btn-primary btn-full"
+                onClick={handleCancelExit}>
+                Continue Quiz
+              </button>
+              <button
+                className="btn btn-secondary btn-full"
+                onClick={handleConfirmExit}>
+                Leave Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

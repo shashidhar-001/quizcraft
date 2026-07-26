@@ -124,7 +124,8 @@ export default function HostSetupPage() {
           : null,
       });
       toast.success("Room created!");
-      navigate(`/host-lobby/${res.data.roomCode}`);
+      navigate(`/host-lobby/${res.data.roomCode}`,
+        { replace: true });
     } catch (err) {
       toast.error(
         err.response?.data?.message || "Failed to create room");

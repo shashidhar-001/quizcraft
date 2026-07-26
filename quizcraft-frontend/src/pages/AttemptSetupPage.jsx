@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "../api/axiosInstance";
 import toast from "react-hot-toast";
 
+
 const DIFFICULTIES = ["EASY", "MEDIUM", "HARD"];
 const COUNTS = [5, 10, 15, 20];
 const DIFF_CLASS = {

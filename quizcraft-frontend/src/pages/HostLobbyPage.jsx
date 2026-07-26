@@ -27,6 +27,17 @@ export default function HostLobbyPage() {
       fetchParticipants();
   }, [roomEvent]);
 
+  useEffect(() => {
+    window.history.pushState(null, "", window.location.href);
+
+    const handlePop = () => {
+      navigate("/", { replace: true });
+    };
+
+    window.addEventListener("popstate", handlePop);
+    return () => window.removeEventListener("popstate", handlePop);
+  }, []);
+
   const fetchRoom = async () => {
     try {
       const [roomRes, pRes] = await Promise.all([
@@ -91,9 +102,11 @@ export default function HostLobbyPage() {
   };
 
   if (loading) return (
-    <div className="page" style={{ display: "flex",
+    <div className="page" style={{
+      display: "flex",
       alignItems: "center", justifyContent: "center",
-      color: "var(--text-muted)", fontSize: 18 }}>
+      color: "var(--text-muted)", fontSize: 18
+    }}>
       Loading lobby...
     </div>
   );
@@ -109,6 +122,11 @@ export default function HostLobbyPage() {
           </span>
           <span className="badge badge-indigo">Lobby</span>
         </div>
+        <button
+          className="btn btn-ghost btn-sm"
+          onClick={() => navigate("/", { replace: true })}>
+          ✕ Exit Lobby
+        </button>
       </nav>
 
       <div className="host-lobby-body">
@@ -116,14 +134,18 @@ export default function HostLobbyPage() {
         {/* Left: participants */}
         <div className="host-lobby-left">
           <div className="card" style={{ marginBottom: 16 }}>
-            <div style={{ display: "flex", alignItems: "center",
-              justifyContent: "space-between", marginBottom: 16 }}>
+            <div style={{
+              display: "flex", alignItems: "center",
+              justifyContent: "space-between", marginBottom: 16
+            }}>
               <div>
                 <p style={{ fontWeight: 700, fontSize: 18 }}>
                   {room?.quizTitle}
                 </p>
-                <p style={{ fontSize: 13, color: "var(--text-secondary)",
-                  marginTop: 2 }}>
+                <p style={{
+                  fontSize: 13, color: "var(--text-secondary)",
+                  marginTop: 2
+                }}>
                   Share room code with participants
                 </p>
               </div>
@@ -144,16 +166,22 @@ export default function HostLobbyPage() {
             <div style={{ display: "flex", gap: 16, marginBottom: 16 }}>
               {[
                 { label: "Joined", val: participants.length },
-                { label: "Max",    val: room?.maxParticipants },
+                { label: "Max", val: room?.maxParticipants },
                 { label: "Questions", val: "—" },
               ].map((s) => (
-                <div key={s.label} style={{ flex: 1, textAlign: "center",
+                <div key={s.label} style={{
+                  flex: 1, textAlign: "center",
                   background: "var(--bg-card)", borderRadius:
-                  "var(--radius)", padding: "10px 0" }}>
-                  <div style={{ fontSize: 20, fontWeight: 700,
-                    color: "var(--indigo)" }}>{s.val}</div>
-                  <div style={{ fontSize: 11,
-                    color: "var(--text-muted)" }}>{s.label}</div>
+                    "var(--radius)", padding: "10px 0"
+                }}>
+                  <div style={{
+                    fontSize: 20, fontWeight: 700,
+                    color: "var(--indigo)"
+                  }}>{s.val}</div>
+                  <div style={{
+                    fontSize: 11,
+                    color: "var(--text-muted)"
+                  }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -168,35 +196,47 @@ export default function HostLobbyPage() {
 
           {/* Participants list */}
           <div className="card">
-            <p style={{ fontWeight: 600, marginBottom: 12, fontSize: 14,
+            <p style={{
+              fontWeight: 600, marginBottom: 12, fontSize: 14,
               color: "var(--text-secondary)", textTransform: "uppercase",
-              letterSpacing: "0.06em", fontSize: 11 }}>
+              letterSpacing: "0.06em", fontSize: 11
+            }}>
               Participants ({participants.length})
             </p>
             {participants.length === 0 ? (
-              <p style={{ color: "var(--text-muted)", fontSize: 14,
-                textAlign: "center", padding: "16px 0" }}>
+              <p style={{
+                color: "var(--text-muted)", fontSize: 14,
+                textAlign: "center", padding: "16px 0"
+              }}>
                 Waiting for participants to join...
               </p>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column",
-                gap: 8 }}>
+              <div style={{
+                display: "flex", flexDirection: "column",
+                gap: 8
+              }}>
                 {participants.map((p) => (
                   <div key={p.userId} className="participant-item"
                     style={{ justifyContent: "space-between" }}>
-                    <div style={{ display: "flex",
-                      alignItems: "center", gap: 10 }}>
+                    <div style={{
+                      display: "flex",
+                      alignItems: "center", gap: 10
+                    }}>
                       <div className="avatar">
                         {p.name[0].toUpperCase()}
                       </div>
-                      <span style={{ fontSize: 14,
-                        fontWeight: 500 }}>{p.name}</span>
+                      <span style={{
+                        fontSize: 14,
+                        fontWeight: 500
+                      }}>{p.name}</span>
                     </div>
                     <button
                       className="btn btn-sm"
-                      style={{ background: "rgba(239,68,68,0.1)",
+                      style={{
+                        background: "rgba(239,68,68,0.1)",
                         color: "var(--red)", border: "none",
-                        fontSize: 12 }}
+                        fontSize: 12
+                      }}
                       onClick={() => handleRemove(p.userId, p.name)}>
                       Remove
                     </button>
@@ -210,9 +250,11 @@ export default function HostLobbyPage() {
         {/* Right: settings */}
         <div className="host-lobby-right">
           <div className="card">
-            <p style={{ fontWeight: 600, fontSize: 13,
+            <p style={{
+              fontWeight: 600, fontSize: 13,
               textTransform: "uppercase", letterSpacing: "0.06em",
-              color: "var(--text-secondary)", marginBottom: 16 }}>
+              color: "var(--text-secondary)", marginBottom: 16
+            }}>
               Room Settings
             </p>
 
@@ -237,20 +279,28 @@ export default function HostLobbyPage() {
               </button>
             </div>
 
-            <div style={{ background: "var(--bg-card)", borderRadius:
-              "var(--radius)", padding: 12, fontSize: 13 }}>
-              <div style={{ display: "flex", justifyContent: "space-between",
-                marginBottom: 6 }}>
+            <div style={{
+              background: "var(--bg-card)", borderRadius:
+                "var(--radius)", padding: 12, fontSize: 13
+            }}>
+              <div style={{
+                display: "flex", justifyContent: "space-between",
+                marginBottom: 6
+              }}>
                 <span style={{ color: "var(--text-muted)" }}>Status</span>
                 <span className="badge badge-indigo">{room?.status}</span>
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between",
-                marginBottom: 6 }}>
+              <div style={{
+                display: "flex", justifyContent: "space-between",
+                marginBottom: 6
+              }}>
                 <span style={{ color: "var(--text-muted)" }}>Visibility</span>
                 <span>{room?.isPublic ? "Public" : "Private"}</span>
               </div>
-              <div style={{ display: "flex",
-                justifyContent: "space-between" }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between"
+              }}>
                 <span style={{ color: "var(--text-muted)" }}>Password</span>
                 <span>{room?.hasPassword ? "Yes" : "No"}</span>
               </div>

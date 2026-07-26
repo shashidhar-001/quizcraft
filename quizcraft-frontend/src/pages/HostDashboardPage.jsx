@@ -34,6 +34,17 @@ export default function HostDashboardPage() {
       toast.success("All participants have submitted!");
   }, [roomEvent]);
 
+  useEffect(() => {
+    window.history.pushState(null, "", window.location.href);
+
+    const handlePop = () => {
+      navigate("/", { replace: true });
+    };
+
+    window.addEventListener("popstate", handlePop);
+    return () => window.removeEventListener("popstate", handlePop);
+  }, []);
+
   const fetchRoom = async () => {
     try {
       const [roomRes, pRes] = await Promise.all([
@@ -94,28 +105,34 @@ export default function HostDashboardPage() {
 
           {/* Participants grid */}
           <div className="card">
-            <p style={{ fontWeight: 600, fontSize: 13,
+            <p style={{
+              fontWeight: 600, fontSize: 13,
               textTransform: "uppercase", letterSpacing: "0.06em",
-              color: "var(--text-secondary)", marginBottom: 14 }}>
+              color: "var(--text-secondary)", marginBottom: 14
+            }}>
               Participants
             </p>
-            <div style={{ display: "grid",
+            <div style={{
+              display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(160px,1fr))",
-              gap: 10 }}>
+              gap: 10
+            }}>
               {participants.map((p) => {
                 const submitted = leaderboardData.some(
                   (l) => l.userId === p.userId);
                 return (
                   <div key={p.userId}
-                    style={{ background: submitted
-                      ? "rgba(34,197,94,0.08)"
-                      : "var(--bg-card)",
+                    style={{
+                      background: submitted
+                        ? "rgba(34,197,94,0.08)"
+                        : "var(--bg-card)",
                       border: `1px solid ${submitted
                         ? "rgba(34,197,94,0.25)"
                         : "var(--border)"}`,
                       borderRadius: "var(--radius)",
                       padding: "10px 12px",
-                      display: "flex", alignItems: "center", gap: 10 }}>
+                      display: "flex", alignItems: "center", gap: 10
+                    }}>
                     <div className="avatar"
                       style={{ width: 28, height: 28, fontSize: 11 }}>
                       {p.name[0].toUpperCase()}
@@ -124,9 +141,11 @@ export default function HostDashboardPage() {
                       <div style={{ fontSize: 13, fontWeight: 500 }}>
                         {p.name}
                       </div>
-                      <div style={{ fontSize: 11,
+                      <div style={{
+                        fontSize: 11,
                         color: submitted
-                          ? "var(--green)" : "var(--text-muted)" }}>
+                          ? "var(--green)" : "var(--text-muted)"
+                      }}>
                         {submitted ? "✓ Submitted" : "Attempting..."}
                       </div>
                     </div>
@@ -143,8 +162,10 @@ export default function HostDashboardPage() {
             <p className="leaderboard-title">Live Leaderboard</p>
             <Leaderboard entries={leaderboardData} />
             {leaderboardData.length === 0 && (
-              <p style={{ color: "var(--text-muted)", fontSize: 13,
-                textAlign: "center", padding: "20px 0" }}>
+              <p style={{
+                color: "var(--text-muted)", fontSize: 13,
+                textAlign: "center", padding: "20px 0"
+              }}>
                 Waiting for submissions...
               </p>
             )}
